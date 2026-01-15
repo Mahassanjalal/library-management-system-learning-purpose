@@ -1,0 +1,14 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@reservation.edit.headline">Edit Reservation</h1>
+    <div>
+        <a routerLink="/reservations" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@reservation.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="editForm" field="reservationId" rowType="number" i18n-label="@@reservation.reservationId.label" label="Reservation Id" />
+    <app-input-row [group]="editForm" field="reservationDate" rowType="datepicker" i18n-label="@@reservation.reservationDate.label" label="Reservation Date" />
+    <app-input-row [group]="editForm" field="status" i18n-label="@@reservation.status.label" label="Status" />
+    <app-input-row [group]="editForm" field="user" rowType="select" [options]="userValues" i18n-label="@@reservation.user.label" label="User" />
+    <app-input-row [group]="editForm" field="book" rowType="select" [options]="bookValues" i18n-label="@@reservation.book.label" label="Book" />
+    <input type="submit" i18n-value="@@reservation.edit.headline" value="Edit Reservation" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

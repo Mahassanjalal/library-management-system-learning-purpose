@@ -1,0 +1,41 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@reservation.list.headline">Reservations</h1>
+    <div>
+        <a routerLink="/reservations/add" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2" i18n="@@reservation.list.createNew">Create new Reservation</a>
+    </div>
+</div>
+@if (!reservations || reservations.length === 0) {
+<div i18n="@@reservation.list.empty">No Reservations could be found.</div>
+} @else {
+<div class="overflow-x-auto">
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th scope="col" class="text-left p-2" i18n="@@reservation.reservationId.label">Reservation Id</th>
+                <th scope="col" class="text-left p-2" i18n="@@reservation.reservationDate.label">Reservation Date</th>
+                <th scope="col" class="text-left p-2" i18n="@@reservation.status.label">Status</th>
+                <th scope="col" class="text-left p-2" i18n="@@reservation.user.label">User</th>
+                <th scope="col" class="text-left p-2" i18n="@@reservation.book.label">Book</th>
+                <th><!-- --></th>
+            </tr>
+        </thead>
+        <tbody class="border-t-2 border-black">
+            @for (reservation of reservations; track reservation.reservationId) {
+            <tr class="odd:bg-gray-100">
+                <td class="p-2">{{ reservation.reservationId }}</td>
+                <td class="p-2">{{ reservation.reservationDate }}</td>
+                <td class="p-2">{{ reservation.status }}</td>
+                <td class="p-2">{{ reservation.user }}</td>
+                <td class="p-2">{{ reservation.book }}</td>
+                <td class="p-2">
+                    <div class="float-right whitespace-nowrap">
+                        <a [routerLink]="['/reservations/edit', reservation.reservationId]" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm" i18n="@@reservation.list.edit">Edit</a>
+                        <button type="button" (click)="confirmDelete(reservation.reservationId!)" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer" i18n="@@reservation.list.delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

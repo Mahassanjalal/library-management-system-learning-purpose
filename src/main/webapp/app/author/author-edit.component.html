@@ -1,0 +1,11 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@author.edit.headline">Edit Author</h1>
+    <div>
+        <a routerLink="/authors" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@author.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="editForm" field="authorId" rowType="number" i18n-label="@@author.authorId.label" label="Author Id" />
+    <app-input-row [group]="editForm" field="name" i18n-label="@@author.name.label" label="Name" />
+    <input type="submit" i18n-value="@@author.edit.headline" value="Edit Author" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

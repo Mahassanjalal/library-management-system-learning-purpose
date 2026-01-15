@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-email-unique
+      author: muhassan
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: email
+            constraintName: uc_app_users_email
+            tableName: app_users
+

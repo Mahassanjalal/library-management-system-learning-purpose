@@ -1,0 +1,12 @@
+<h1 class="grow text-3xl md:text-4xl font-medium mb-8" i18n="@@registration.register.headline">Registration</h1>
+<form [formGroup]="registrationForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="registrationForm" field="firstName" i18n-label="@@registrationRequest.firstName.label" label="First Name" />
+    <app-input-row [group]="registrationForm" field="lastName" i18n-label="@@registrationRequest.lastName.label" label="Last Name" />
+    <app-input-row [group]="registrationForm" field="email" rowType="email" i18n-label="@@registrationRequest.email.label" label="Email" />
+    <app-input-row [group]="registrationForm" field="password" rowType="password" i18n-label="@@registrationRequest.password.label" label="Password" />
+    <app-input-row [group]="registrationForm" field="phoneNumber" i18n-label="@@registrationRequest.phoneNumber.label" label="Phone Number" />
+    <app-input-row [group]="registrationForm" field="address" rowType="textarea" i18n-label="@@registrationRequest.address.label" label="Address" />
+    <app-input-row [group]="registrationForm" field="userType" rowType="radio" [options]="{'USER': 'USER', 'ADMIN': 'ADMIN'}" i18n-label="@@registrationRequest.userType.label" label="User Type" />
+    <app-input-row [group]="registrationForm" field="membershipDate" rowType="datepicker" i18n-label="@@registrationRequest.membershipDate.label" label="Membership Date" />
+    <input type="submit" i18n-value="@@registration.register.headline" value="Registration" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

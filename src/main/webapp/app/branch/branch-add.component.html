@@ -1,0 +1,13 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@branch.add.headline">Add Branch</h1>
+    <div>
+        <a routerLink="/branches" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@branch.add.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="addForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="addForm" field="branchName" i18n-label="@@branch.branchName.label" label="Branch Name" />
+    <app-input-row [group]="addForm" field="address" rowType="textarea" i18n-label="@@branch.address.label" label="Address" />
+    <app-input-row [group]="addForm" field="phoneNumber" i18n-label="@@branch.phoneNumber.label" label="Phone Number" />
+    <app-input-row [group]="addForm" field="email" i18n-label="@@branch.email.label" label="Email" />
+    <input type="submit" i18n-value="@@branch.add.headline" value="Add Branch" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

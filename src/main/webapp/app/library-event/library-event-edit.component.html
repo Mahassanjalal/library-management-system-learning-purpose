@@ -1,0 +1,14 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@libraryEvent.edit.headline">Edit Library Event</h1>
+    <div>
+        <a routerLink="/libraryEvents" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@libraryEvent.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="editForm" field="eventId" rowType="number" i18n-label="@@libraryEvent.eventId.label" label="Event Id" />
+    <app-input-row [group]="editForm" field="eventName" i18n-label="@@libraryEvent.eventName.label" label="Event Name" />
+    <app-input-row [group]="editForm" field="eventDate" rowType="datepicker" i18n-label="@@libraryEvent.eventDate.label" label="Event Date" />
+    <app-input-row [group]="editForm" field="description" rowType="textarea" i18n-label="@@libraryEvent.description.label" label="Description" />
+    <app-input-row [group]="editForm" field="branch" rowType="select" [options]="branchValues" i18n-label="@@libraryEvent.branch.label" label="Branch" />
+    <input type="submit" i18n-value="@@libraryEvent.edit.headline" value="Edit Library Event" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

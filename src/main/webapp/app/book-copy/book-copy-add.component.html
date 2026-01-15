@@ -1,0 +1,12 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@bookCopy.add.headline">Add Book Copy</h1>
+    <div>
+        <a routerLink="/bookCopies" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@bookCopy.add.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="addForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="addForm" field="status" i18n-label="@@bookCopy.status.label" label="Status" />
+    <app-input-row [group]="addForm" field="book" rowType="select" [options]="bookValues" i18n-label="@@bookCopy.book.label" label="Book" />
+    <app-input-row [group]="addForm" field="branch" rowType="select" [options]="branchValues" i18n-label="@@bookCopy.branch.label" label="Branch" />
+    <input type="submit" i18n-value="@@bookCopy.add.headline" value="Add Book Copy" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

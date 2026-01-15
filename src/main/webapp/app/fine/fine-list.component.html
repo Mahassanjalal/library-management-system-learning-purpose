@@ -1,0 +1,43 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@fine.list.headline">Fines</h1>
+    <div>
+        <a routerLink="/fines/add" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2" i18n="@@fine.list.createNew">Create new Fine</a>
+    </div>
+</div>
+@if (!fines || fines.length === 0) {
+<div i18n="@@fine.list.empty">No Fines could be found.</div>
+} @else {
+<div class="overflow-x-auto">
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th scope="col" class="text-left p-2" i18n="@@fine.fineId.label">Fine Id</th>
+                <th scope="col" class="text-left p-2" i18n="@@fine.fineAmount.label">Fine Amount</th>
+                <th scope="col" class="text-left p-2" i18n="@@fine.fineDate.label">Fine Date</th>
+                <th scope="col" class="text-left p-2" i18n="@@fine.paymentStatus.label">Payment Status</th>
+                <th scope="col" class="text-left p-2" i18n="@@fine.user.label">User</th>
+                <th scope="col" class="text-left p-2" i18n="@@fine.borrowing.label">Borrowing</th>
+                <th><!-- --></th>
+            </tr>
+        </thead>
+        <tbody class="border-t-2 border-black">
+            @for (fine of fines; track fine.fineId) {
+            <tr class="odd:bg-gray-100">
+                <td class="p-2">{{ fine.fineId }}</td>
+                <td class="p-2">{{ fine.fineAmount }}</td>
+                <td class="p-2">{{ fine.fineDate }}</td>
+                <td class="p-2">{{ fine.paymentStatus }}</td>
+                <td class="p-2">{{ fine.user }}</td>
+                <td class="p-2">{{ fine.borrowing }}</td>
+                <td class="p-2">
+                    <div class="float-right whitespace-nowrap">
+                        <a [routerLink]="['/fines/edit', fine.fineId]" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm" i18n="@@fine.list.edit">Edit</a>
+                        <button type="button" (click)="confirmDelete(fine.fineId!)" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer" i18n="@@fine.list.delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

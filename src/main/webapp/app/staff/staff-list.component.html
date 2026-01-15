@@ -1,0 +1,39 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@staff.list.headline">Staffs</h1>
+    <div>
+        <a routerLink="/staffs/add" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2" i18n="@@staff.list.createNew">Create new Staff</a>
+    </div>
+</div>
+@if (!staffs || staffs.length === 0) {
+<div i18n="@@staff.list.empty">No Staffs could be found.</div>
+} @else {
+<div class="overflow-x-auto">
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th scope="col" class="text-left p-2" i18n="@@staff.staffId.label">Staff Id</th>
+                <th scope="col" class="text-left p-2" i18n="@@staff.role.label">Role</th>
+                <th scope="col" class="text-left p-2" i18n="@@staff.employmentDate.label">Employment Date</th>
+                <th scope="col" class="text-left p-2" i18n="@@staff.user.label">User</th>
+                <th><!-- --></th>
+            </tr>
+        </thead>
+        <tbody class="border-t-2 border-black">
+            @for (staff of staffs; track staff.staffId) {
+            <tr class="odd:bg-gray-100">
+                <td class="p-2">{{ staff.staffId }}</td>
+                <td class="p-2">{{ staff.role }}</td>
+                <td class="p-2">{{ staff.employmentDate }}</td>
+                <td class="p-2">{{ staff.user }}</td>
+                <td class="p-2">
+                    <div class="float-right whitespace-nowrap">
+                        <a [routerLink]="['/staffs/edit', staff.staffId]" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm" i18n="@@staff.list.edit">Edit</a>
+                        <button type="button" (click)="confirmDelete(staff.staffId!)" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer" i18n="@@staff.list.delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

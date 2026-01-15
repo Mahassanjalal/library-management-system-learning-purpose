@@ -1,0 +1,14 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@fine.add.headline">Add Fine</h1>
+    <div>
+        <a routerLink="/fines" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@fine.add.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="addForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="addForm" field="fineAmount" i18n-label="@@fine.fineAmount.label" label="Fine Amount" />
+    <app-input-row [group]="addForm" field="fineDate" rowType="datepicker" i18n-label="@@fine.fineDate.label" label="Fine Date" />
+    <app-input-row [group]="addForm" field="paymentStatus" i18n-label="@@fine.paymentStatus.label" label="Payment Status" />
+    <app-input-row [group]="addForm" field="user" rowType="select" [options]="userValues" i18n-label="@@fine.user.label" label="User" />
+    <app-input-row [group]="addForm" field="borrowing" rowType="select" [options]="borrowingValues" i18n-label="@@fine.borrowing.label" label="Borrowing" />
+    <input type="submit" i18n-value="@@fine.add.headline" value="Add Fine" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

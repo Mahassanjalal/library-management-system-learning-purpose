@@ -1,0 +1,14 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@publisher.edit.headline">Edit Publisher</h1>
+    <div>
+        <a routerLink="/publishers" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@publisher.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="editForm" field="publisherId" rowType="number" i18n-label="@@publisher.publisherId.label" label="Publisher Id" />
+    <app-input-row [group]="editForm" field="name" i18n-label="@@publisher.name.label" label="Name" />
+    <app-input-row [group]="editForm" field="address" rowType="textarea" i18n-label="@@publisher.address.label" label="Address" />
+    <app-input-row [group]="editForm" field="phone" i18n-label="@@publisher.phone.label" label="Phone" />
+    <app-input-row [group]="editForm" field="email" i18n-label="@@publisher.email.label" label="Email" />
+    <input type="submit" i18n-value="@@publisher.edit.headline" value="Edit Publisher" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

@@ -1,0 +1,39 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@branch.list.headline">Branches</h1>
+    <div>
+        <a routerLink="/branches/add" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2" i18n="@@branch.list.createNew">Create new Branch</a>
+    </div>
+</div>
+@if (!branches || branches.length === 0) {
+<div i18n="@@branch.list.empty">No Branches could be found.</div>
+} @else {
+<div class="overflow-x-auto">
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th scope="col" class="text-left p-2" i18n="@@branch.branchId.label">Branch Id</th>
+                <th scope="col" class="text-left p-2" i18n="@@branch.branchName.label">Branch Name</th>
+                <th scope="col" class="text-left p-2" i18n="@@branch.phoneNumber.label">Phone Number</th>
+                <th scope="col" class="text-left p-2" i18n="@@branch.email.label">Email</th>
+                <th><!-- --></th>
+            </tr>
+        </thead>
+        <tbody class="border-t-2 border-black">
+            @for (branch of branches; track branch.branchId) {
+            <tr class="odd:bg-gray-100">
+                <td class="p-2">{{ branch.branchId }}</td>
+                <td class="p-2">{{ branch.branchName }}</td>
+                <td class="p-2">{{ branch.phoneNumber }}</td>
+                <td class="p-2">{{ branch.email }}</td>
+                <td class="p-2">
+                    <div class="float-right whitespace-nowrap">
+                        <a [routerLink]="['/branches/edit', branch.branchId]" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm" i18n="@@branch.list.edit">Edit</a>
+                        <button type="button" (click)="confirmDelete(branch.branchId!)" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer" i18n="@@branch.list.delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

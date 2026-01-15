@@ -1,0 +1,14 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@branch.edit.headline">Edit Branch</h1>
+    <div>
+        <a routerLink="/branches" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@branch.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="editForm" field="branchId" rowType="number" i18n-label="@@branch.branchId.label" label="Branch Id" />
+    <app-input-row [group]="editForm" field="branchName" i18n-label="@@branch.branchName.label" label="Branch Name" />
+    <app-input-row [group]="editForm" field="address" rowType="textarea" i18n-label="@@branch.address.label" label="Address" />
+    <app-input-row [group]="editForm" field="phoneNumber" i18n-label="@@branch.phoneNumber.label" label="Phone Number" />
+    <app-input-row [group]="editForm" field="email" i18n-label="@@branch.email.label" label="Email" />
+    <input type="submit" i18n-value="@@branch.edit.headline" value="Edit Branch" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

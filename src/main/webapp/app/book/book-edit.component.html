@@ -1,0 +1,24 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@book.edit.headline">Edit Book</h1>
+    <div>
+        <a routerLink="/books" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@book.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <input type="submit" i18n-value="@@book.edit.headline" value="Edit Book" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6 mb-5" />
+    <app-input-row [group]="editForm" field="bookId" rowType="number" i18n-label="@@book.bookId.label" label="Book Id" />
+    <app-input-row [group]="editForm" field="title" i18n-label="@@book.title.label" label="Title" />
+    <app-input-row [group]="editForm" field="isbn" i18n-label="@@book.isbn.label" label="Isbn" />
+    <app-input-row [group]="editForm" field="author" i18n-label="@@book.author.label" label="Author" />
+    <app-input-row [group]="editForm" field="publisher" i18n-label="@@book.publisher.label" label="Publisher" />
+    <app-input-row [group]="editForm" field="yearOfPublication" rowType="number" i18n-label="@@book.yearOfPublication.label" label="Year Of Publication" />
+    <app-input-row [group]="editForm" field="numberOfCopies" rowType="number" i18n-label="@@book.numberOfCopies.label" label="Number Of Copies" />
+    <app-input-row [group]="editForm" field="availableCopies" rowType="number" i18n-label="@@book.availableCopies.label" label="Available Copies" />
+    <app-input-row [group]="editForm" field="edition" i18n-label="@@book.edition.label" label="Edition" />
+    <app-input-row [group]="editForm" field="language" i18n-label="@@book.language.label" label="Language" />
+    <app-input-row [group]="editForm" field="description" rowType="textarea" i18n-label="@@book.description.label" label="Description" />
+    <app-input-row [group]="editForm" field="category" rowType="select" [options]="categoryValues" i18n-label="@@book.category.label" label="Category" />
+    <app-input-row [group]="editForm" field="bookAuthorAuthors" rowType="multiselect" [options]="bookAuthorAuthorsValues" i18n-label="@@book.bookAuthorAuthors.label" label="Book Author Authors" />
+    <app-input-row [group]="editForm" field="bookCategoryCategories" rowType="multiselect" [options]="bookCategoryCategoriesValues" i18n-label="@@book.bookCategoryCategories.label" label="Book Category Categories" />
+    <input type="submit" i18n-value="@@book.edit.headline" value="Edit Book" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

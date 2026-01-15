@@ -1,0 +1,883 @@
+databaseChangeLog:
+- changeSet:
+    id: 1768469405718-1
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: app_users_pkey
+            name: user_id
+            type: INTEGER
+        - column:
+            name: address
+            type: TEXT
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: email
+            type: VARCHAR(100)
+        - column:
+            name: external_id
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: first_name
+            type: VARCHAR(50)
+        - column:
+            constraints:
+              nullable: false
+            name: last_name
+            type: VARCHAR(50)
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: login_type
+            type: VARCHAR(255)
+        - column:
+            name: membership_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: password
+            type: VARCHAR(100)
+        - column:
+            name: phone_number
+            type: VARCHAR(15)
+        - column:
+            name: reset_uid
+            type: UUID
+        - column:
+            name: reset_uid_start
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: user_type
+            type: VARCHAR(255)
+        tableName: app_users
+- changeSet:
+    id: 1768469405718-2
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: refresh_tokens_pkey
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: expiry_date
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: token
+            type: UUID
+        - column:
+            name: user_id
+            type: INTEGER
+        tableName: refresh_tokens
+- changeSet:
+    id: 1768469405718-3
+    author: muhassan (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: reset_uid
+        constraintName: uket5x4asnov07bid3yxl9fa3h2
+        tableName: app_users
+- changeSet:
+    id: 1768469405718-4
+    author: muhassan (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: external_id
+        constraintName: ukqcgeyhe8jpvwl90r3yo7jscd2
+        tableName: app_users
+- changeSet:
+    id: 1768469405718-5
+    author: muhassan (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: token
+        constraintName: ukghpmfn23vmxfu3spu3lfg4r2d
+        tableName: refresh_tokens
+- changeSet:
+    id: 1768469405718-6
+    author: muhassan (generated)
+    changes:
+    - createSequence:
+        cacheSize: 1
+        cycle: false
+        dataType: bigint
+        incrementBy: 1
+        maxValue: 9223372036854775807
+        minValue: 1
+        sequenceName: primary_sequence
+        startValue: 10000
+- changeSet:
+    id: 1768469405718-7
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: authors_pkey
+            name: author_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(255)
+        tableName: authors
+- changeSet:
+    id: 1768469405718-8
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_authors_pkey
+            name: book_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_authors_pkey
+            name: author_id
+            type: INTEGER
+        tableName: book_authors
+- changeSet:
+    id: 1768469405718-9
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_categories_pkey
+            name: book_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_categories_pkey
+            name: category_id
+            type: INTEGER
+        tableName: book_categories
+- changeSet:
+    id: 1768469405718-10
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_copies_pkey
+            name: copy_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: status
+            type: VARCHAR(255)
+        - column:
+            name: book_id
+            type: INTEGER
+        - column:
+            name: branch_id
+            type: INTEGER
+        tableName: book_copies
+- changeSet:
+    id: 1768469405718-10
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: book_copies_pkey
+            name: copy_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: status
+            type: VARCHAR(255)
+        - column:
+            name: book_id
+            type: INTEGER
+        - column:
+            name: branch_id
+            type: INTEGER
+        tableName: book_copies
+- changeSet:
+    id: 1768469405718-11
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: books_pkey
+            name: book_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: author
+            type: VARCHAR(255)
+        - column:
+            name: available_copies
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: description
+            type: TEXT
+        - column:
+            name: edition
+            type: VARCHAR(50)
+        - column:
+            constraints:
+              nullable: false
+            name: isbn
+            type: VARCHAR(13)
+        - column:
+            name: language
+            type: VARCHAR(50)
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: number_of_copies
+            type: INTEGER
+        - column:
+            name: publisher
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: title
+            type: VARCHAR(255)
+        - column:
+            name: year_of_publication
+            type: INTEGER
+        - column:
+            name: category_id
+            type: INTEGER
+        tableName: books
+- changeSet:
+    id: 1768469405718-12
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: borrowings_pkey
+            name: borrowing_id
+            type: INTEGER
+        - column:
+            name: borrow_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: due_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: return_date
+            type: date
+        - column:
+            name: status
+            type: VARCHAR(255)
+        - column:
+            name: book_id
+            type: INTEGER
+        - column:
+            name: user_id
+            type: INTEGER
+        tableName: borrowings
+- changeSet:
+    id: 1768469405718-13
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: branches_pkey
+            name: branch_id
+            type: INTEGER
+        - column:
+            name: address
+            type: TEXT
+        - column:
+            constraints:
+              nullable: false
+            name: branch_name
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: email
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: phone_number
+            type: VARCHAR(15)
+        tableName: branches
+- changeSet:
+    id: 1768469405718-14
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: categories_pkey
+            name: category_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: category_name
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        tableName: categories
+- changeSet:
+    id: 1768469405718-15
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: fines_pkey
+            name: fine_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: fine_amount
+            type: numeric(10, 2)
+        - column:
+            name: fine_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: payment_status
+            type: VARCHAR(255)
+        - column:
+            name: borrowing_id
+            type: INTEGER
+        - column:
+            name: user_id
+            type: INTEGER
+        tableName: fines
+- changeSet:
+    id: 1768469405718-16
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: library_events_pkey
+            name: event_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: description
+            type: TEXT
+        - column:
+            constraints:
+              nullable: false
+            name: event_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: event_name
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: branch_id
+            type: INTEGER
+        tableName: library_events
+- changeSet:
+    id: 1768469405718-17
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: publishers_pkey
+            name: publisher_id
+            type: INTEGER
+        - column:
+            name: address
+            type: TEXT
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: email
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(255)
+        - column:
+            name: phone
+            type: VARCHAR(15)
+        tableName: publishers
+- changeSet:
+    id: 1768469405718-18
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: reservations_pkey
+            name: reservation_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: reservation_date
+            type: date
+        - column:
+            name: status
+            type: VARCHAR(255)
+        - column:
+            name: book_id
+            type: INTEGER
+        - column:
+            name: user_id
+            type: INTEGER
+        tableName: reservations
+- changeSet:
+    id: 1768469405718-19
+    author: muhassan (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: staffs_pkey
+            name: staff_id
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+            name: date_created
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            name: employment_date
+            type: date
+        - column:
+            constraints:
+              nullable: false
+            name: last_updated
+            type: TIMESTAMP WITH TIME ZONE
+        - column:
+            constraints:
+              nullable: false
+            name: role
+            type: VARCHAR(50)
+        - column:
+            name: user_id
+            type: INTEGER
+        tableName: staffs
+- changeSet:
+    id: 1768469405718-20
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: branch_id
+        baseTableName: library_events
+        constraintName: fk1tnygiq7tlqf5yjjy1sufa6xs
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: branch_id
+        referencedTableName: branches
+        validate: true
+- changeSet:
+    id: 1768469405718-21
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_id
+        baseTableName: book_categories
+        constraintName: fk3k3ahp5vqlgmrr9swqqprmbxy
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: book_id
+        referencedTableName: books
+        validate: true
+- changeSet:
+    id: 1768469405718-22
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_id
+        baseTableName: borrowings
+        constraintName: fk6q1qai7on9rcryji44lyglqt1
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: book_id
+        referencedTableName: books
+        validate: true
+- changeSet:
+    id: 1768469405718-23
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: branch_id
+        baseTableName: book_copies
+        constraintName: fk7chuw71hj5ddfebbv8iwhbeqm
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: branch_id
+        referencedTableName: branches
+        validate: true
+- changeSet:
+    id: 1768469405718-24
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: user_id
+        baseTableName: fines
+        constraintName: fk9p8h7odljxc6wtdgwrr8v6bth
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: user_id
+        referencedTableName: app_users
+        validate: true
+- changeSet:
+    id: 1768469405718-25
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_id
+        baseTableName: book_authors
+        constraintName: fkbhqtkv2cndf10uhtknaqbyo0a
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: book_id
+        referencedTableName: books
+        validate: true
+- changeSet:
+    id: 1768469405718-26
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: user_id
+        baseTableName: reservations
+        constraintName: fkd1h45lemkrb8rs8s1m037ct3n
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: user_id
+        referencedTableName: app_users
+        validate: true
+- changeSet:
+    id: 1768469405718-27
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: user_id
+        baseTableName: borrowings
+        constraintName: fkdtf6h9pwccgsjka44bb4skde8
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: user_id
+        referencedTableName: app_users
+        validate: true
+- changeSet:
+    id: 1768469405718-28
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: user_id
+        baseTableName: staffs
+        constraintName: fkfpoikj8kl161qax2oons6eqii
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: user_id
+        referencedTableName: app_users
+        validate: true
+- changeSet:
+    id: 1768469405718-29
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_id
+        baseTableName: book_copies
+        constraintName: fkhlawea8y2e2dv0ta58vc6f5nr
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: book_id
+        referencedTableName: books
+        validate: true
+- changeSet:
+    id: 1768469405718-30
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: category_id
+        baseTableName: books
+        constraintName: fkleqa3hhc0uhfvurq6mil47xk0
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: category_id
+        referencedTableName: categories
+        validate: true
+- changeSet:
+    id: 1768469405718-31
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: author_id
+        baseTableName: book_authors
+        constraintName: fko86065vktj3hy1m7syr9cn7va
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: author_id
+        referencedTableName: authors
+        validate: true
+- changeSet:
+    id: 1768469405718-32
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: category_id
+        baseTableName: book_categories
+        constraintName: fkrg2xlmc92mm2y5b1wmhd2g0y0
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: category_id
+        referencedTableName: categories
+        validate: true
+- changeSet:
+    id: 1768469405718-33
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: borrowing_id
+        baseTableName: fines
+        constraintName: fkrmhkibka1k1ql09hjvdjrvd8m
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: borrowing_id
+        referencedTableName: borrowings
+        validate: true
+- changeSet:
+    id: 1768469405718-34
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: book_id
+        baseTableName: reservations
+        constraintName: fkrsdd3ib3landfpmgoolccjakt
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: book_id
+        referencedTableName: books
+        validate: true
+- changeSet:
+    id: 1768469405718-35
+    author: muhassan (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: user_id
+        baseTableName: refresh_tokens
+        constraintName: fkt72gijoak5yufxws745gwflis
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: user_id
+        referencedTableName: app_users
+        validate: true
+

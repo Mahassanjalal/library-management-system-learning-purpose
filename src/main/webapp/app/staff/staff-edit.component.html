@@ -1,0 +1,13 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@staff.edit.headline">Edit Staff</h1>
+    <div>
+        <a routerLink="/staffs" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-4 rounded px-5 py-2" i18n="@@staff.edit.back">Back to list</a>
+    </div>
+</div>
+<form [formGroup]="editForm" (ngSubmit)="handleSubmit()">
+    <app-input-row [group]="editForm" field="staffId" rowType="number" i18n-label="@@staff.staffId.label" label="Staff Id" />
+    <app-input-row [group]="editForm" field="role" i18n-label="@@staff.role.label" label="Role" />
+    <app-input-row [group]="editForm" field="employmentDate" rowType="datepicker" i18n-label="@@staff.employmentDate.label" label="Employment Date" />
+    <app-input-row [group]="editForm" field="user" rowType="select" [options]="userValues" i18n-label="@@staff.user.label" label="User" />
+    <input type="submit" i18n-value="@@staff.edit.headline" value="Edit Staff" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2 cursor-pointer mt-6" />
+</form>

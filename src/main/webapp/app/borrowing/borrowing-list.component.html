@@ -1,0 +1,45 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@borrowing.list.headline">Borrowings</h1>
+    <div>
+        <a routerLink="/borrowings/add" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2" i18n="@@borrowing.list.createNew">Create new Borrowing</a>
+    </div>
+</div>
+@if (!borrowings || borrowings.length === 0) {
+<div i18n="@@borrowing.list.empty">No Borrowings could be found.</div>
+} @else {
+<div class="overflow-x-auto">
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.borrowingId.label">Borrowing Id</th>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.borrowDate.label">Borrow Date</th>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.dueDate.label">Due Date</th>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.returnDate.label">Return Date</th>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.status.label">Status</th>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.user.label">User</th>
+                <th scope="col" class="text-left p-2" i18n="@@borrowing.book.label">Book</th>
+                <th><!-- --></th>
+            </tr>
+        </thead>
+        <tbody class="border-t-2 border-black">
+            @for (borrowing of borrowings; track borrowing.borrowingId) {
+            <tr class="odd:bg-gray-100">
+                <td class="p-2">{{ borrowing.borrowingId }}</td>
+                <td class="p-2">{{ borrowing.borrowDate }}</td>
+                <td class="p-2">{{ borrowing.dueDate }}</td>
+                <td class="p-2">{{ borrowing.returnDate }}</td>
+                <td class="p-2">{{ borrowing.status }}</td>
+                <td class="p-2">{{ borrowing.user }}</td>
+                <td class="p-2">{{ borrowing.book }}</td>
+                <td class="p-2">
+                    <div class="float-right whitespace-nowrap">
+                        <a [routerLink]="['/borrowings/edit', borrowing.borrowingId]" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm" i18n="@@borrowing.list.edit">Edit</a>
+                        <button type="button" (click)="confirmDelete(borrowing.borrowingId!)" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer" i18n="@@borrowing.list.delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

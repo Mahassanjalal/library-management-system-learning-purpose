@@ -1,0 +1,47 @@
+<div class="flex flex-wrap mb-6">
+    <h1 class="grow text-3xl md:text-4xl font-medium mb-2" i18n="@@book.list.headline">Books</h1>
+    <div>
+        <a routerLink="/books/add" class="inline-block text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-300  focus:ring-4 rounded px-5 py-2" i18n="@@book.list.createNew">Create new Book</a>
+    </div>
+</div>
+@if (!books || books.length === 0) {
+<div i18n="@@book.list.empty">No Books could be found.</div>
+} @else {
+<div class="overflow-x-auto">
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th scope="col" class="text-left p-2" i18n="@@book.bookId.label">Book Id</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.title.label">Title</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.isbn.label">Isbn</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.author.label">Author</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.publisher.label">Publisher</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.yearOfPublication.label">Year Of Publication</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.numberOfCopies.label">Number Of Copies</th>
+                <th scope="col" class="text-left p-2" i18n="@@book.availableCopies.label">Available Copies</th>
+                <th><!-- --></th>
+            </tr>
+        </thead>
+        <tbody class="border-t-2 border-black">
+            @for (book of books; track book.bookId) {
+            <tr class="odd:bg-gray-100">
+                <td class="p-2">{{ book.bookId }}</td>
+                <td class="p-2">{{ book.title }}</td>
+                <td class="p-2">{{ book.isbn }}</td>
+                <td class="p-2">{{ book.author }}</td>
+                <td class="p-2">{{ book.publisher }}</td>
+                <td class="p-2">{{ book.yearOfPublication }}</td>
+                <td class="p-2">{{ book.numberOfCopies }}</td>
+                <td class="p-2">{{ book.availableCopies }}</td>
+                <td class="p-2">
+                    <div class="float-right whitespace-nowrap">
+                        <a [routerLink]="['/books/edit', book.bookId]" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm" i18n="@@book.list.edit">Edit</a>
+                        <button type="button" (click)="confirmDelete(book.bookId!)" class="inline-block text-white bg-gray-500 hover:bg-gray-600 focus:ring-gray-200 focus:ring-3 rounded px-2.5 py-1.5 text-sm cursor-pointer" i18n="@@book.list.delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

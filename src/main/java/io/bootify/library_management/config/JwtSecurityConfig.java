@@ -1,0 +1,62 @@
+package io.bootify.library_management.config;
+
+import static org.springframework.security.config.Customizer.withDefaults;
+
+import io.bootify.library_management.model.UserType;
+import io.bootify.library_management.service.JwtSocialUserDetailsService;
+import io.bootify.library_management.service.JwtTokenService;
+import io.bootify.library_management.service.JwtUserDetailsService;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+
+@Configuration
+@EnableMethodSecurity(prePostEnabled = true)
+public class JwtSecurityConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        // creates hashes with {bcrypt} prefix
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+    @Bean
+    public AuthenticationProvider authenticationProvider(final PasswordEncoder passwordEncoder,
+            final JwtUserDetailsService jwtUserDetailsService) {
+        final DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(jwtUserDetailsService);
+        authenticationProvider.setPasswordEncoder(passwordEncoder);
+        return authenticationProvider;
+    }
+
+    public JwtRequestFilter jwtRequestFilter(final JwtUserDetailsService jwtUserDetailsService,
+            final JwtSocialUserDetailsService jwtSocialUserDetailsService,
+            final JwtTokenService jwtTokenService) {
+        return new JwtRequestFilter(jwtUserDetailsService, jwtSocialUserDetailsService, jwtTokenService);
+    }
+
+    @Bean
+    public SecurityFilterChain jwtFilterChain(final HttpSecurity http,
+            final JwtUserDetailsService jwtUserDetailsService,
+            final JwtSocialUserDetailsService jwtSocialUserDetailsService,
+            final JwtTokenService jwtTokenService) {
+        return http.cors(withDefaults())
+                .csrf(csrf -> csrf.disable())
+                .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()))
+                .authorizeHttpRequests(authorize -> authorize
+                    .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").hasAnyAuthority(UserType.USER.name(), UserType.ADMIN.name())
+                    .anyRequest().permitAll())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(jwtRequestFilter(jwtUserDetailsService, jwtSocialUserDetailsService, jwtTokenService), UsernamePasswordAuthenticationFilter.class)
+                .build();
+    }
+
+}
