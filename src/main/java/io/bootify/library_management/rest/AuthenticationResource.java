@@ -73,6 +73,16 @@ public class AuthenticationResource {
     @PostMapping("/authenticate")
     public AuthenticationResponse authenticate(
             @RequestBody @Valid final AuthenticationRequest authenticationRequest) {
+        // Check if user exists and was registered through external provider
+        final User existingUser = userRepository.findByEmailIgnoreCase(authenticationRequest.getEmail());
+        if (existingUser != null && existingUser.getLoginType() != null && !"direct".equals(existingUser.getLoginType())) {
+            log.warn("User {} attempted password login but registered via {}",
+                    authenticationRequest.getEmail(), existingUser.getLoginType());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "This account was created using " + existingUser.getLoginType().toUpperCase() +
+                    " login. Please sign in with " + existingUser.getLoginType().toUpperCase() + " instead.");
+        }
+
         try {
             authenticationProvider.authenticate(new UsernamePasswordAuthenticationToken(
                     authenticationRequest.getEmail(), authenticationRequest.getPassword()));
